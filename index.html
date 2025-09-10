@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Semana da Informática</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <style>
+    body {
+      background: #f0f4f8;
+      min-height: 100vh;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-box {
+      background: #ffffff;
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .vlibras-btn {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      background-color: #0b66d0;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      z-index: 2000;
+      cursor: not-allowed;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .vlibras-btn.active { cursor: pointer; }
+    .vlibras-btn:hover.active { background-color: #094fa3; }
+  </style>
+</head>
+<body>
+  <div class="hero-box">
+    <h1 class="title is-2 has-text-link">💻 Semana da Informática</h1>
+    <p class="subtitle is-5 has-text-grey-dark">Teste seus conhecimentos de forma divertida!</p>
+    <a href="question.html" class="button is-link is-large mt-5">Inicio</a>
+  </div>
+
+  <!-- VLibras oficial (oculto) -->
+  <div vw class="enabled" style="display:none;">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+
+  <!-- Ícone VLibras fixo -->
+  <div class="vlibras-btn" id="vlibrasBtn" aria-label="Ativar LIBRAS" title="Ativar LIBRAS">🤟</div>
+
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    const vlibrasBtn = document.getElementById("vlibrasBtn");
+    function initVLibras() {
+      if (window.VLibras && window.VLibras.Widget) {
+        new window.VLibras.Widget("https://vlibras.gov.br/app");
+        document.querySelector("[vw]").style.display = "block";
+        vlibrasBtn.classList.add("active");
+        vlibrasBtn.style.cursor = "pointer";
+      } else {
+        setTimeout(initVLibras, 400);
+      }
+    }
+    initVLibras();
+    vlibrasBtn.addEventListener("click", () => {
+      if (!vlibrasBtn.classList.contains("active")) return;
+      const pluginBtn = document.querySelector(".vw-access-button");
+      if (pluginBtn) pluginBtn.click();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Semana da Informática — Perguntas</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <style>
+    body{
+      background: linear-gradient(to right,#1ebeb6,#ffffff);
+      min-height:100vh;
+      font-family: Arial, sans-serif;
+      color:#222;
+      padding:2rem 1rem;
+    }
+    .quiz-container{
+      max-width:900px;
+      margin:0 auto;
+      background:#fff;
+      border-radius:12px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      padding:2rem;
+    }
+    #questionText{ font-size:1.4rem; font-weight:700; text-align:center; margin-bottom:1rem; }
+    #options .button{ 
+      width:100%;
+      border-radius:8px;
+      margin:0.45rem 0;
+      opacity:0;
+      transform: translateY(8px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    #options .button.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+    #feedback img{ margin-top:.5rem; max-width:140px; height:auto; display:block; margin-left:auto; margin-right:auto; }
+    /* VLibras button */
+    .vlibras-btn{
+      position:fixed;
+      bottom:1rem;
+      right:1rem;
+      background:#0b66d0;
+      color:white;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:2000;
+      box-shadow:0 4px 10px rgba(0,0,0,.25);
+      cursor:not-allowed;
+    }
+    .vlibras-btn.active{ cursor:pointer; }
+    #startBtn{ margin-bottom:1rem; }
+  </style>
+</head>
+<body>
+  <div class="quiz-container" role="main" aria-labelledby="quizTitle">
+    <h1 id="quizTitle" class="title has-text-centered">💻 Semana da Informática</h1>
+    <p class="subtitle has-text-centered">Responda a pergunta</p>
+
+    <div class="columns">
+      <div class="column is-half">
+        <div class="box has-background-light" role="region" aria-label="Placar Time Azul">
+          <p class="has-text-weight-semibold">Time Azul</p>
+          <p id="scoreA" class="title is-3">0</p>
+          <div class="buttons">
+            <button class="button is-link" onclick="addPoint('A')" aria-label="Adicionar ponto Time Azul">+ Ponto</button>
+            <button class="button is-link" onclick="removePoint('A')" aria-label="Remover ponto Time Azul">- Ponto</button>
+          </div>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="box has-background-light" role="region" aria-label="Placar Time Vermelho">
+          <p class="has-text-weight-semibold">Time Vermelho</p>
+          <p id="scoreB" class="title is-3">0</p>
+          <div class="buttons">
+            <button class="button is-danger" onclick="addPoint('B')" aria-label="Adicionar ponto Time Vermelho">+ Ponto</button>
+            <button class="button is-danger" onclick="removePoint('B')" aria-label="Remover ponto Time Vermelho">- Ponto</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão iniciar -->
+    <div class="has-text-centered">
+      <button id="startBtn" class="button is-primary is-large">Iniciar Perguntas</button>
+    </div>
+
+    <div id="questionBox" class="box" aria-live="polite">
+      <p id="questionText" tabindex="0"></p>
+      <div id="options" role="list" aria-label="Opções de resposta"></div>
+      <div id="feedback" aria-live="assertive"></div>
+    </div>
+  </div>
+
+  <!-- VLibras plugin (oculto até pronto) -->
+  <div vw class="enabled" style="display:none;">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+
+  <div id="vlibrasBtn" class="vlibras-btn" aria-label="Ativar LIBRAS" title="Ativar LIBRAS">🤟</div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    const vlibrasBtn = document.getElementById('vlibrasBtn');
+    (function initVLibras(){
+      if (window.VLibras && window.VLibras.Widget){
+        try {
+          new window.VLibras.Widget("https://vlibras.gov.br/app");
+          document.querySelector('[vw]').style.display = 'block';
+        } catch(e) {}
+        vlibrasBtn.classList.add('active');
+        vlibrasBtn.style.cursor = 'pointer';
+      } else {
+        setTimeout(initVLibras, 400);
+      }
+    })();
+    vlibrasBtn.addEventListener('click', () => {
+      const pluginBtn = document.querySelector('.vw-access-button');
+      if (pluginBtn) pluginBtn.click();
+    });
+  </script>
+
+  <script src="functions.js"></script>
+</body>
+</html>
